@@ -1,0 +1,121 @@
+
+{
+  "entities": {
+    "ASFL": {
+      "title": "Asociación Sin Fines de Lucro",
+      "description": "Información básica de una organización registrada.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "rnc": { "type": "string" },
+        "siglas": { "type": "string" },
+        "rnh": { "type": "string" },
+        "organoSectorial": { "type": "string" },
+        "clasificacion": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "location": { "type": "string" },
+        "municipio": { "type": "string" },
+        "status": { "type": "string", "enum": ["Activa", "Inactiva"] },
+        "tipoResidencial": { "type": "string", "enum": ["Residencial", "No Residencial"] },
+        "socialLinks": {
+          "type": "object",
+          "properties": {
+            "web": { "type": "string" },
+            "instagram": { "type": "string" },
+            "x": { "type": "string" },
+            "facebook": { "type": "string" },
+            "youtube": { "type": "string" }
+          }
+        },
+        "contactoPrincipal": {
+          "type": "object",
+          "properties": {
+            "nombre": { "type": "string" },
+            "telefono": { "type": "string" },
+            "email": { "type": "string" },
+            "cargo": { "type": "string" }
+          }
+        },
+        "mision": { "type": "string" },
+        "vision": { "type": "string" },
+        "valores": { "type": "string" },
+        "quienesSomos": { "type": "string" },
+        "comentarioGeneral": { "type": "string" },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "role": { "type": "string" },
+              "cedula": { "type": "string" },
+              "sexo": { "type": "string" },
+              "email": { "type": "string" },
+              "telefono": { "type": "string" }
+            }
+          }
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "type": "string" },
+              "url": { "type": "string" },
+              "uploadDate": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["name", "rnc"]
+    },
+    "Inspection": {
+      "title": "Inspección",
+      "description": "Resultados de una evaluación técnica.",
+      "type": "object",
+      "properties": {
+        "asflName": { "type": "string" },
+        "visitDate": { "type": "string", "format": "date" },
+        "type": { "type": "string" },
+        "categorization": { "type": "string" },
+        "responses": { "type": "object" },
+        "score": { "type": "number" },
+        "grade": { "type": "string" },
+        "status": { "type": "string" },
+        "images": { "type": "array" }
+      }
+    },
+    "User": {
+      "title": "Perfil de Usuario",
+      "description": "Preferencias y configuración de informes sincronizada en la nube.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "title": { "type": "string" },
+        "signature": { "type": "object" },
+        "reportConfig": { "type": "object" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["password", "google"]
+  },
+  "firestore": {
+    "/asfls/{asflId}": {
+      "schema": "ASFL",
+      "description": "Documentos de organizaciones."
+    },
+    "/inspections/{inspectionId}": {
+      "schema": "Inspection",
+      "description": "Documentos de inspecciones realizadas."
+    },
+    "/users/{email}": {
+      "schema": "User",
+      "description": "Configuraciones personalizadas de los inspectores almacenadas en la nube."
+    }
+  }
+}
